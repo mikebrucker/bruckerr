@@ -673,7 +673,7 @@ public class SettingsActivity extends AppCompatActivity {
             boolean logo = i < logos;
             // The logos, then the Symbols, each fill their own rows.
             int place = logo ? i : i - logos;
-            if (place % ICON_COLUMNS == 0) {
+            if (line == null || place % ICON_COLUMNS == 0) {
                 line = new LinearLayout(this);
                 // So a short row lines up with the full ones
                 line.setWeightSum(ICON_COLUMNS);
@@ -1192,7 +1192,7 @@ public class SettingsActivity extends AppCompatActivity {
     @SuppressLint("RestrictedApi")
     @RequiresApi(Build.VERSION_CODES.S)
     private DynamicScheme schemeFrom(int seed) {
-        UiModeManager uiMode = getSystemService(UiModeManager.class);
+        UiModeManager uiMode = (UiModeManager) getSystemService(Context.UI_MODE_SERVICE);
         double contrast = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE ? uiMode.getContrast() : 0;
         boolean dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
         return new SchemeContent(Hct.fromInt(seed), dark, contrast);

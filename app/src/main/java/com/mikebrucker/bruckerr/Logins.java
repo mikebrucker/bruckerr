@@ -45,7 +45,7 @@ final class Logins {
     static String site(String url) {
         Uri uri = url == null ? null : Uri.parse(url);
         String scheme = uri == null ? null : uri.getScheme();
-        if (uri == null || uri.getHost() == null || !("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))) {
+        if (uri == null || uri.getHost() == null || scheme == null || !("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))) {
             return null;
         }
         scheme = scheme.toLowerCase(Locale.ROOT);

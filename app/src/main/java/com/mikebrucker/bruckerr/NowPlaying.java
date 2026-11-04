@@ -140,7 +140,7 @@ final class NowPlaying {
         view.setVisibility(playing == null ? View.GONE : View.VISIBLE);
         // Art that couldn't be downloaded is tried again next time.
         shownArt = newArt;
-        shownArtUrl = newArt == null ? null : playing.artUrl();
+        shownArtUrl = newArt == null || playing == null ? null : playing.artUrl();
         if (playing == null) {
             return;
         }

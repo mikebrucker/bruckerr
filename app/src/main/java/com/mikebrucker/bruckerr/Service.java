@@ -432,7 +432,7 @@ public final class Service {
         SharedPreferences prefs = App.prefs(context);
         String savedMain = prefs.getString(MAIN_TABS, null);
         boolean first = savedMain == null;
-        List<String> mainKeys = new ArrayList<>(first ? List.of(SEERR.key, SONARR.key, RADARR.key) : Arrays.asList(savedMain.split(",")));
+        List<String> mainKeys = new ArrayList<>(savedMain == null ? List.of(SEERR.key, SONARR.key, RADARR.key) : Arrays.asList(savedMain.split(",")));
         if (first && prefs.contains(PROWLARR.key("enabled"))) {
             mainKeys.add(PROWLARR.key);
         }

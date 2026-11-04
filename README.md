@@ -54,6 +54,12 @@ Android Studio: open the folder, let it sync, press **Run**.
 Command line: connect a phone (USB debugging on) or start an emulator (`emulator -avd <name>`), then:
 
 ```bash
+./gradlew installDebug
+```
+```bash
+adb shell am start -n com.mikebrucker.bruckerr/.MainActivity
+```
+```bash
 ./gradlew installDebug && adb shell am start -n com.mikebrucker.bruckerr/.MainActivity
 ```
 
