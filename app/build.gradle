@@ -1,0 +1,97 @@
+apply plugin: 'com.android.application'
+
+base {
+    archivesName = "bruckerr"
+}
+
+android {
+    namespace = "com.mikebrucker.bruckerr"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.mikebrucker.bruckerr"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+dependencies {
+    implementation "androidx.activity:activity:$androidxActivityVersion"
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "com.google.android.material:material:$materialVersion"
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:$androidxSwipeRefreshLayoutVersion"
+    implementation "androidx.recyclerview:recyclerview:$androidxRecyclerViewVersion"
+}
+
+// Writes app/.classpath, so VS Code's Java extension can load app as a plain Eclipse project (see README)
+tasks.register('vscodeClasspath') {
+    dependsOn 'processDebugResources'
+    def javaVersion = android.compileOptions.sourceCompatibility.majorVersion
+    def bootClasspath = androidComponents.sdkComponents.bootClasspath
+    def libs = configurations.debugCompileClasspath.incoming.artifactView {
+        attributes { attribute(Attribute.of('artifactType', String), 'android-classes-jar') }
+    }.artifacts
+    def rJarPath = 'build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/processDebugResources/R.jar'
+    def jarDir = layout.buildDirectory.dir('vscode-classpath')
+    def classpathFile = layout.projectDirectory.file('.classpath')
+    def prefsFile = layout.projectDirectory.file('.settings/org.eclipse.jdt.core.prefs')
+    inputs.property('javaVersion', javaVersion)
+    inputs.files(bootClasspath, libs.artifactFiles)
+    outputs.dir(jarDir)
+    outputs.files(classpathFile, prefsFile)
+    doLast {
+        def dir = jarDir.get().asFile
+        dir.mkdirs()
+        def jars = []
+        // Drops android.jar's copies of JDK packages: next to the JDK they fail with
+        // "The package java.util is accessible from more than one module".
+        def jdkPackages = java.lang.module.ModuleFinder.ofSystem().findAll()*.descriptor()
+                .collectMany { d -> d.exports().findAll { !it.qualified }*.source() } as Set
+        bootClasspath.get()*.asFile.each { src ->
+            new java.util.zip.ZipFile(src).withCloseable { zip ->
+                def keep = Collections.list(zip.entries()).findAll { e ->
+                    def slash = e.name.lastIndexOf('/')
+                    !e.directory && !jdkPackages.contains(slash < 0 ? '' : e.name.substring(0, slash).replace('/', '.'))
+                }
+                if (!keep) return
+                def dest = new File(dir, src.name)
+                dest.withOutputStream { os ->
+                    def out = new java.util.zip.ZipOutputStream(os)
+                    keep.each { e ->
+                        out.putNextEntry(new java.util.zip.ZipEntry(e.name))
+                        zip.getInputStream(e).withStream { out << it }
+                        out.closeEntry()
+                    }
+                    out.finish()
+                }
+                jars << dest.name
+            }
+        }
+        libs.each { lib ->
+            def dest = new File(dir, lib.id.componentIdentifier.displayName.replaceAll(/[^\w.-]/, '_') + '-' + lib.file.name)
+            if (dest.length() != lib.file.length()) dest.bytes = lib.file.bytes
+            jars << dest.name
+        }
+        dir.listFiles().findAll { !(it.name in jars) }*.delete()
+        if (!file(rJarPath).exists()) throw new GradleException("R.jar not found at $rJarPath")
+        def entries = ['<classpathentry kind="src" path="src/main/java"/>',
+                "<classpathentry kind=\"con\" path=\"org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-$javaVersion\"/>"]
+        entries += (jars.collect { "build/vscode-classpath/$it" } + rJarPath).collect { "<classpathentry kind=\"lib\" path=\"$it\"/>" }
+        entries << '<classpathentry kind="output" path="build/vscode-bin"/>'
+        classpathFile.asFile.text = '<?xml version="1.0" encoding="UTF-8"?>\n<classpath>\n' + entries.collect { "\t$it\n" }.join() + '</classpath>\n'
+        prefsFile.asFile.parentFile.mkdirs()
+        prefsFile.asFile.text = ['eclipse.preferences.version=1', 'compliance', 'source', 'codegen.targetPlatform']
+                .collect { it.contains('=') ? it : "org.eclipse.jdt.core.compiler.$it=$javaVersion" }.join('\n') + '\n'
+    }
+}

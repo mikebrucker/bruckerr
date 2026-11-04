@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Bruckerr</string>
+    <string name="jellyfin" translatable="false">Jellyfin</string>
+    <string name="seerr" translatable="false">Seerr</string>
+    <string name="radarr" translatable="false">Radarr</string>
+    <string name="sonarr" translatable="false">Sonarr</string>
+    <string name="lidarr" translatable="false">Lidarr</string>
+    <string name="sportarr" translatable="false">Sportarr</string>
+    <string name="prowlarr" translatable="false">Prowlarr</string>
+    <string name="qbittorrent" translatable="false">qBittorrent</string>
+    <string name="flaresolverr" translatable="false">FlareSolverr</string>
+    <string name="vuetorrent" translatable="false">VueTorrent</string>
+    <string name="open_menu">Open menu</string>
+    <string name="exit_app">Exit app</string>
+    <string name="exit_app_title">Exit app?</string>
+    <string name="exit">Exit</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="system_default">System default</string>
+    <string name="press_back_again">Press back again to exit</string>
+    <string name="settings">Settings</string>
+    <string name="open_settings">Open settings</string>
+    <string name="back">Back</string>
+    <string name="cant_reach">Can\'t reach %1$s</string>
+    <string name="try_again">Try again</string>
+    <string name="connect_to_wifi">Please connect to Wi-Fi</string>
+    <string name="wifi_settings">Wi-Fi settings</string>
+    <string name="no_pages">No tabs yet</string>
+    <string name="no_pages_hint">Enter your server host in Settings, then turn on the tabs you want.</string>
+    <string name="server">Server</string>
+    <string name="server_host">Server host</string>
+    <string name="edit_host">Edit server host</string>
+    <string name="done_editing">Done</string>
+    <string name="use_https">Use HTTPS</string>
+    <string name="server_host_number">Server host %1$d</string>
+    <string name="add_server">Add server</string>
+    <string name="host_in_use">Another server already has this host</string>
+    <string name="more_servers">More servers</string>
+    <!-- TalkBack state of More servers -->
+    <string name="expanded">Expanded</string>
+    <string name="collapsed">Collapsed</string>
+    <string name="remove_server">Remove server</string>
+    <string name="remove_server_title">Remove %1$s?</string>
+    <string name="remove_unnamed_server_title">Remove server?</string>
+    <string name="remove_server_message">Its tabs are deleted too: %1$s.</string>
+    <string name="display">Display</string>
+    <string name="language">Language</string>
+    <!-- In their own language, like Android's language pickers -->
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_german" translatable="false">Deutsch</string>
+    <!-- Like "System default (Dark)" -->
+    <string name="system_default_showing">System default (%1$s)</string>
+    <!-- This file's language, so Settings can name the one showing -->
+    <string name="language_tag">en</string>
+    <string name="accent">Accent</string>
+    <!-- System default, short, for the Accent dialog -->
+    <string name="accent_system">System</string>
+    <string name="accent_red">Red</string>
+    <string name="accent_orange">Orange</string>
+    <string name="accent_yellow">Yellow</string>
+    <string name="accent_green">Green</string>
+    <string name="accent_teal">Teal</string>
+    <string name="accent_blue">Blue</string>
+    <string name="accent_purple">Purple</string>
+    <string name="accent_pink">Pink</string>
+    <string name="accent_custom">Custom</string>
+    <string name="custom_accent">Custom accent</string>
+    <string name="reset_accent">Reset to saved color</string>
+    <!-- HCT, Material's color model -->
+    <string name="hue">Hue</string>
+    <string name="chroma">Chroma</string>
+    <string name="tone">Tone</string>
+    <!-- The custom accent's minus and plus buttons, like "Decrease Hue" -->
+    <string name="decrease">Decrease %1$s</string>
+    <string name="increase">Increase %1$s</string>
+    <!-- A custom accent value past its slider's end, like "Up to 360" -->
+    <string name="up_to">Up to %1$d</string>
+    <string name="hex_color">Hex color</string>
+    <string name="menu_side">Menu side</string>
+    <string name="menu_left">Left</string>
+    <string name="menu_right">Right</string>
+    <string name="tab_names">Tab names</string>
+    <string name="tab_names_summary">Hide inactive tab names</string>
+    <string name="server_host_helper">Name or IP address, like 192.168.1.10</string>
+    <string name="pages">Tabs</string>
+    <string name="host_needed">Enter a server host to turn tabs on.</string>
+    <string name="port">Port</string>
+    <string name="reset_port">Reset to default port</string>
+    <string name="port_invalid">Enter a port from 1 to 65535</string>
+    <string name="port_in_use">Already used by %1$s</string>
+    <string name="add_tab">Add tab</string>
+    <string name="add_tab_summary">Configure arr stacks hosted on the network</string>
+    <string name="name">Name</string>
+    <string name="name_in_use">Another tab already has this name</string>
+    <string name="default_port">Default port</string>
+    <string name="icon">Icon</string>
+    <string name="custom_icon">Custom icon</string>
+    <string name="custom_icon_summary">Pick an image from your phone</string>
+    <string name="custom_icon_picked">Tap to pick another</string>
+    <string name="image_unreadable">Can\'t read that image</string>
+    <string name="generic">Generic</string>
+    <string name="add">Add</string>
+    <string name="edit_tab">Edit tab</string>
+    <string name="delete_tab">Delete tab</string>
+    <string name="delete_tab_title">Delete %1$s?</string>
+    <string name="delete_tab_message">Remove the tab and its settings.</string>
+    <string name="delete">Delete</string>
+    <string name="reorder_tabs">Manage tabs</string>
+    <string name="reorder_tabs_summary">Reorder, edit and delete tabs</string>
+    <string name="port_value">Port %1$d</string>
+    <string name="host_port" translatable="false">%1$s:%2$d</string>
+    <!-- TalkBack for the drawer's host:port and its lock -->
+    <string name="address_https">%1$s, HTTPS</string>
+    <string name="address_no_https">%1$s, no HTTPS</string>
+    <string name="save">Save</string>
+    <!-- Screen reader names of the Generic icons -->
+    <string name="icon_movie">Movie</string>
+    <string name="icon_live_tv">Live TV</string>
+    <string name="icon_music_note">Music</string>
+    <string name="icon_headphones">Headphones</string>
+    <string name="icon_menu_book">Book</string>
+    <string name="icon_photo_library">Photos</string>
+    <string name="icon_download">Download</string>
+    <string name="icon_videocam">Camera</string>
+    <string name="icon_dns">Server</string>
+    <string name="icon_home">Home</string>
+    <string name="icon_dashboard">Dashboard</string>
+    <string name="icon_search">Search</string>
+    <string name="icon_storage">Storage</string>
+    <string name="icon_folder">Folder</string>
+    <string name="icon_shield">Shield</string>
+    <string name="icon_vpn_key">Key</string>
+    <string name="icon_lan">Network</string>
+    <string name="icon_router">Router</string>
+    <string name="icon_insights">Insights</string>
+    <string name="icon_podcasts">Podcasts</string>
+    <string name="icon_sports_esports">Games</string>
+    <string name="icon_subtitles">Subtitles</string>
+    <string name="icon_notifications">Notifications</string>
+    <string name="icon_terminal">Terminal</string>
+    <string name="icon_tv">TV</string>
+    <string name="icon_radio">Radio</string>
+    <string name="icon_album">Album</string>
+    <string name="icon_mic">Microphone</string>
+    <string name="icon_rss_feed">RSS</string>
+    <string name="icon_cast">Cast</string>
+    <string name="icon_upload">Upload</string>
+    <string name="icon_sync">Sync</string>
+    <string name="icon_database">Database</string>
+    <string name="icon_inventory_2">Archive</string>
+    <string name="icon_description">Document</string>
+    <string name="icon_bookmark">Bookmark</string>
+    <string name="icon_monitoring">Monitoring</string>
+    <string name="icon_speed">Speed</string>
+    <string name="icon_memory">Chip</string>
+    <string name="icon_hub">Hub</string>
+    <string name="icon_wifi">Wi-Fi</string>
+    <string name="icon_code">Code</string>
+    <string name="icon_mail">Mail</string>
+    <string name="icon_chat">Chat</string>
+    <string name="icon_calendar_month">Calendar</string>
+    <string name="icon_schedule">Clock</string>
+    <string name="icon_lightbulb">Light</string>
+    <string name="icon_smart_toy">Bot</string>
+    <string name="logins">Logins</string>
+    <string name="saved_logins">Saved logins</string>
+    <string name="saved_logins_summary">Tabs offer to save your login when you sign in</string>
+    <string name="no_saved_logins">No saved logins yet. Sign in on a tab and choose Save.</string>
+    <string name="never_save">Never save</string>
+    <string name="close">Close</string>
+    <string name="remove">Remove</string>
+    <string name="remove_site">Remove %1$s</string>
+    <string name="remove_all">Remove all</string>
+    <string name="allow">Allow</string>
+    <string name="remove_login_title">Remove login for %1$s?</string>
+    <string name="remove_login_message">It won\'t be filled in anymore. The tab offers to save your login again the next time you sign in.</string>
+    <string name="allow_saving_title">Allow saving for %1$s?</string>
+    <string name="allow_saving_message">The tab offers to save your login the next time you sign in.</string>
+    <string name="remove_all_logins_title">Remove all saved logins?</string>
+    <string name="remove_all_logins_message">Nothing is filled in anymore, and every tab offers to save your login again.</string>
+    <string name="logins_removed">Saved logins removed</string>
+    <string name="save_login_title">Save login for %1$s?</string>
+    <string name="update_login_title">Update password for %1$s?</string>
+    <string name="login_saved">Login saved</string>
+    <string name="password_updated">Password updated</string>
+    <string name="login_username">Username: %1$s</string>
+    <string name="login_filled_in">Filled in whenever this tab asks you to sign in. Kept encrypted, only on this phone.</string>
+    <string name="not_now">Not now</string>
+    <string name="never">Never</string>
+    <string name="update">Update</string>
+    <string name="troubleshooting">Troubleshooting</string>
+    <string name="check_connection">Check connection</string>
+    <string name="refresh">Refresh</string>
+    <string name="pinch_zoom">Pinch to zoom</string>
+    <string name="page_width">Page width</string>
+    <!-- Page width's choices, as Service.PAGE_WIDTHS -->
+    <string-array name="page_widths">
+        <item>1x</item>
+        <item>1.5x</item>
+        <item>2x</item>
+        <item>2.5x</item>
+    </string-array>
+    <!-- TalkBack: a drawer switch and its state -->
+    <string name="switch_on">%1$s, on</string>
+    <string name="switch_off">%1$s, off</string>
+    <!-- TalkBack: a drawer item and its value -->
+    <string name="item_value">%1$s, %2$s</string>
+    <string name="check_result">%1$s: %2$s</string>
+    <string name="reload_pages">Reload all tabs</string>
+    <string name="clear_cache">Clear cache</string>
+    <string name="clear_cookies">Clear cookies</string>
+    <string name="check_connection_summary">Tests active tabs and displays result under its port</string>
+    <string name="reload_pages_summary">Every tab reloads when you go back</string>
+    <string name="clear_cache_summary">Tabs download their files again</string>
+    <string name="clear_cookies_summary">Signs you out of every tab</string>
+    <string name="reload_pages_title">Reload all tabs?</string>
+    <string name="reload_pages_message">Every tab reloads when you go back.</string>
+    <string name="reload">Reload</string>
+    <string name="clear_cache_title">Clear cache?</string>
+    <string name="clear_cache_message">Tabs download their files again. You stay signed in.</string>
+    <string name="clear_cookies_title">Clear cookies?</string>
+    <string name="clear_cookies_message">This signs you out of every tab.</string>
+    <string name="clear">Clear</string>
+    <string name="pages_will_reload">Tabs will reload when you go back</string>
+    <string name="cache_cleared">Cache cleared. Tabs will reload when you go back</string>
+    <string name="cookies_cleared">Cookies cleared. Tabs will reload when you go back</string>
+    <string name="about">About</string>
+    <string name="app">App</string>
+    <string name="app_name_hint">App name</string>
+    <string name="reset_app_name">Reset to default name</string>
+    <string name="checking">Checking…</string>
+    <string name="reachable">Reachable · HTTP %1$d · %2$d ms</string>
+    <string name="host_not_found">Host not found</string>
+    <string name="nothing_answering">Nothing answering on this port</string>
+    <string name="timed_out">No answer (timed out)</string>
+    <string name="https_failed">HTTPS failed. Wrong protocol, or certificate not trusted</string>
+    <string name="now_playing">Now playing</string>
+    <string name="now_playing_paused">Paused</string>
+    <string name="series_episode" translatable="false">%1$s · S%2$d:E%3$d</string>
+</resources>

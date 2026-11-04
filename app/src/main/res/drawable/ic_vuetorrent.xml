@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sourceArt/vuetorrent.svg without its white tile, cropped to the mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="372"
+    android:viewportHeight="372">
+    <group
+        android:translateX="-70"
+        android:translateY="-71.5">
+        <path
+            android:fillColor="#3FB27F"
+            android:pathData="M70 85v345h80V85ZM274 360h160l-60 70H214Z" />
+        <path
+            android:fillColor="#33475B"
+            android:pathData="M150 430 430 85h-80L150 325Zm216-185h76l-64 80h-76Z" />
+    </group>
+</vector>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:orientation="vertical">
+
+    <!-- A second line under the name (24 + 20dp) fits the 56dp minimum, so the row doesn't grow -->
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/toggle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:drawablePadding="16dp"
+        android:minHeight="56dp"
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+    <!-- Not baseline aligned: the icon button's empty baseline would push it down -->
+    <LinearLayout
+        android:id="@+id/port_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Between Material's small and medium square icon buttons: 24dp icon + 12dp padding = 48dp, centered on the port box in code -->
+        <Button
+            android:id="@+id/check"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:contentDescription="@string/check_connection"
+            android:insetLeft="0dp"
+            android:insetRight="0dp"
+            android:padding="12dp"
+            android:tooltipText="@string/check_connection"
+            app:icon="@drawable/ic_network_check"
+            app:iconSize="24dp"
+            app:shapeAppearance="?attr/shapeAppearanceCornerMedium" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/port_layout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="@string/port"
+            app:endIconContentDescription="@string/reset_port"
+            app:endIconDrawable="@drawable/ic_restart"
+            app:endIconMode="custom">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:maxLength="5" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sourceArt/sportarr.svg. One color, so colorOnSurface. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="?attr/colorOnSurface"
+        android:fillType="evenOdd"
+        android:pathData="M512 26A486 486 0 1 1 512 998A486 486 0 1 1 512 26ZM512 44A468 468 0 1 0 512 980A468 468 0 1 0 512 44Z" />
+    <path
+        android:fillColor="?attr/colorOnSurface"
+        android:fillType="evenOdd"
+        android:pathData="M366 192H658C683.1 192 696 199.6 696 226V235H815A10 10 0 0 1 825 245C825 376.7 724 498.8 602 544C582.7 571.7 563.5 585.2 539 604C567.9 655.8 600.9 702.3 646 740H378C423.1 702.3 456.1 655.8 485 604C460.5 585.2 441.3 571.7 422 544C300 498.8 199 376.7 199 245A10 10 0 0 1 209 235H328V226C328 199.6 340.9 192 366 192ZM697 278H784C770 359.2 720.1 430.5 648 480C677.4 417.1 696.2 355.2 697 278ZM327 278H240C254 359.2 303.9 430.5 376 480C346.6 417.1 327.8 355.2 327 278ZM369 231C343.7 336.9 393.5 455.2 465 528C422.9 432.4 387.1 346.8 402 231Z" />
+    <path
+        android:fillColor="?attr/colorOnSurface"
+        android:pathData="M349 748H675A16 16 0 0 1 691 764V814A16 16 0 0 1 675 830H349A16 16 0 0 1 333 814V764A16 16 0 0 1 349 748Z" />
+</vector>

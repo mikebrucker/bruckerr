@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sourceArt/lidarr.svg without its honeycomb (too fine at 24dp), and its stroked rings as filled ones. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path
+        android:fillColor="#E5E5E5"
+        android:pathData="M512 2.5A509.5 509.5 0 1 1 512 1021.5A509.5 509.5 0 1 1 512 2.5Z" />
+    <path
+        android:fillColor="#000000"
+        android:fillType="evenOdd"
+        android:pathData="M512 102A410 410 0 1 1 512 922A410 410 0 1 1 512 102ZM512 204A308 308 0 1 0 512 820A308 308 0 1 0 512 204Z" />
+    <path
+        android:fillColor="#009252"
+        android:fillType="evenOdd"
+        android:pathData="M512 96A416 416 0 1 1 512 928A416 416 0 1 1 512 96ZM512 108A404 404 0 1 0 512 916A404 404 0 1 0 512 108Z" />
+    <path
+        android:fillColor="#000000"
+        android:strokeColor="#009252"
+        android:strokeWidth="16"
+        android:pathData="M512 636V71L182 636ZM512 388V953L842 388Z" />
+    <path
+        android:fillColor="#009252"
+        android:pathData="M512 362A150 150 0 1 1 512 662A150 150 0 1 1 512 362Z" />
+</vector>

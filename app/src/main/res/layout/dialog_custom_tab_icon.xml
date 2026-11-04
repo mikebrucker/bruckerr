@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No side insets, so six fit across a small phone's dialog -->
+<Button xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.Material3.Button.IconButton.Filled"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:checkable="true"
+    android:insetLeft="0dp"
+    android:insetRight="0dp" />

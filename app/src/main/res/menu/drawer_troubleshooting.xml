@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/nav_refresh"
+        android:icon="@drawable/ic_refresh"
+        android:title="@string/refresh" />
+    <item
+        android:id="@+id/nav_pinch_zoom"
+        android:icon="@drawable/ic_pinch"
+        android:title="@string/pinch_zoom"
+        app:actionLayout="@layout/drawer_switch" />
+    <item
+        android:id="@+id/nav_page_width"
+        android:icon="@drawable/ic_fit_page_width"
+        android:title="@string/page_width"
+        app:actionLayout="@layout/drawer_value" />
+    <item
+        android:id="@+id/nav_check_connection"
+        android:icon="@drawable/ic_network_check"
+        android:title="@string/check_connection" />
+</menu>

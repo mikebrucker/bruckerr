@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An Accent choice. Material's single-choice row (mtrl_alert_select_dialog_singlechoice: its start and end padding
+     and 20dp after the radio), all on one line, centered: the radio, the name in a settings row's summary size and the
+     primary color (set in code), and at the end the seed, then the primary, secondary and tertiary colors Material
+     builds from it, as morphing shapes (32dp, 8dp apart, like the Settings row's), all the dialog's taking turns. 4dp
+     above and below. The list's row takes the taps. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="?attr/listPreferredItemHeightSmall"
+    android:orientation="horizontal"
+    android:paddingStart="20dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="?attr/dialogPreferredPadding"
+    android:paddingBottom="4dp">
+
+    <com.google.android.material.radiobutton.MaterialRadioButton
+        android:id="@+id/radio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        android:clickable="false"
+        android:focusable="false"
+        android:minWidth="0dp"
+        android:minHeight="0dp" />
+
+    <TextView
+        android:id="@+id/name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_weight="1"
+        android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+    <com.mikebrucker.bruckerr.MorphingShape
+        android:id="@+id/seed"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="16dp"
+        android:importantForAccessibility="no" />
+
+    <com.mikebrucker.bruckerr.MorphingShape
+        android:id="@+id/primary"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:importantForAccessibility="no" />
+
+    <com.mikebrucker.bruckerr.MorphingShape
+        android:id="@+id/secondary"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:importantForAccessibility="no" />
+
+    <com.mikebrucker.bruckerr.MorphingShape
+        android:id="@+id/tertiary"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:importantForAccessibility="no" />
+</LinearLayout>

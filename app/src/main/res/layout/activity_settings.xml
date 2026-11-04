@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationContentDescription="@string/back"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:title="@string/settings" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Lets snackbars be swiped away -->
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- An id, so a recreate (theme, accent, language) keeps the scroll position -->
+        <ScrollView
+            android:id="@+id/settings_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <!-- Focusable, to take the focus from a text field (TapOutside) -->
+            <LinearLayout
+                android:id="@+id/settings_content"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipToPadding="false"
+                android:defaultFocusHighlightEnabled="false"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:orientation="vertical"
+                android:padding="16dp"
+                tools:targetApi="o">
+
+                <TextView
+                    style="@style/Widget.Bruckerr.SettingsHeader"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/server" />
+
+                <!-- Not baseline aligned: the switch's empty baseline would push it down -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <!-- Centered on the host box in code, like a tab's check button on its port box -->
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/https"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="16dp"
+                        android:contentDescription="@string/use_https"
+                        android:tooltipText="@string/use_https" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/host_layout"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="@string/server_host"
+                        app:endIconMode="custom"
+                        app:helperText="@string/server_host_helper">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/host"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:imeOptions="actionDone"
+                            android:inputType="textUri|textNoSuggestions" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- Rows are added in code. Lists of rows cancel the page's padding, so ripples reach the screen
+                     edges. -->
+                <LinearLayout
+                    android:id="@+id/servers_header"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-16dp"
+                    android:orientation="vertical" />
+
+                <!-- Edge to edge with the padding inside, so Add server's ripple still reaches the edges -->
+                <LinearLayout
+                    android:id="@+id/servers_fold"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-16dp"
+                    android:clipToPadding="false"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="16dp">
+
+                    <LinearLayout
+                        android:id="@+id/servers"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <LinearLayout
+                        android:id="@+id/server_actions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="-16dp"
+                        android:orientation="vertical" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Widget.Bruckerr.SettingsHeader"
+                    android:text="@string/pages" />
+
+                <TextView
+                    android:id="@+id/host_needed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/host_needed"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <LinearLayout
+                    android:id="@+id/services"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:id="@+id/tab_actions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-16dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Widget.Bruckerr.SettingsHeader"
+                    android:text="@string/logins" />
+
+                <LinearLayout
+                    android:id="@+id/logins"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-16dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Widget.Bruckerr.SettingsHeader"
+                    android:text="@string/display" />
+
+                <LinearLayout
+                    android:id="@+id/display"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-16dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Widget.Bruckerr.SettingsHeader"
+                    android:text="@string/troubleshooting" />
+
+                <LinearLayout
+                    android:id="@+id/troubleshooting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-16dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    style="@style/Widget.Bruckerr.SettingsHeader"
+                    android:text="@string/app" />
+
+                <LinearLayout
+                    android:id="@+id/app"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="-16dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </ScrollView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+</LinearLayout>

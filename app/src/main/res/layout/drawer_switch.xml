@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A drawer item's switch. The item flips it and tells TalkBack its state, so the switch itself can't be clicked,
+     focused or read. As tall as the item, which centers it: the item's action area puts what it holds at the top. -->
+<com.google.android.material.materialswitch.MaterialSwitch xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:clickable="false"
+    android:focusable="false"
+    android:importantForAccessibility="no" />

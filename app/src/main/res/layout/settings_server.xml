@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="8dp"
+    android:orientation="vertical">
+
+    <!-- Not baseline aligned: the switch's and icon button's empty baselines would push them down -->
+    <LinearLayout
+        android:id="@+id/host_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <!-- Centered on the host box in code, like a tab's check button on its port box -->
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/https"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:contentDescription="@string/use_https"
+            android:tooltipText="@string/use_https" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/host_layout"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:endIconMode="custom">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="textUri|textNoSuggestions" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- 12dp + the button's 4dp inset = 16dp from the field -->
+        <Button
+            android:id="@+id/remove"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:padding="8dp"
+            android:contentDescription="@string/remove_server"
+            android:tooltipText="@string/remove_server"
+            app:icon="@drawable/ic_delete"
+            app:iconSize="24dp"
+            app:iconTint="?attr/colorError" />
+    </LinearLayout>
+
+    <com.google.android.material.divider.MaterialDivider
+        android:id="@+id/divider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>
