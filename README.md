@@ -15,6 +15,7 @@ tabs, one WebView each. Tabs remember where you were, and back works inside each
 | qBittorrent | 8080 |
 | VueTorrent | 8080 |
 | FlareSolverr | 8191 |
+| Tdarr | 8265 |
 
 Everything is configured in the app under **Settings** in the drawer.
 

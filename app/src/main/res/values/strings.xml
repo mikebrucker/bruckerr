@@ -11,6 +11,7 @@
     <string name="qbittorrent" translatable="false">qBittorrent</string>
     <string name="flaresolverr" translatable="false">FlareSolverr</string>
     <string name="vuetorrent" translatable="false">VueTorrent</string>
+    <string name="tdarr" translatable="false">Tdarr</string>
     <string name="open_menu">Open menu</string>
     <string name="exit_app">Exit app</string>
     <string name="exit_app_title">Exit app?</string>

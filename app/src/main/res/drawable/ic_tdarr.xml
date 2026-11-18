@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- dashboard-icons' tdarr.svg, flattened: gradients as their middle color; ticks and glow dropped, lost at 24dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="578"
+    android:viewportHeight="578">
+    <path
+        android:fillColor="#0E3978"
+        android:pathData="M0.5,289a288.5,288.5 0 1,1 577,0a288.5,288.5 0 1,1 -577,0Z" />
+    <path
+        android:strokeColor="#1174F0"
+        android:strokeWidth="4.4"
+        android:pathData="M2.2,289a286.8,286.8 0 1,1 573.6,0a286.8,286.8 0 1,1 -573.6,0Z" />
+    <path
+        android:fillColor="#20F8F3"
+        android:pathData="M73.822,179.361A241.5,241.5 0 0 1 530.463,284.785L482.97,285.614A194,194 0 0 0 116.145,200.926Z
+            M532.161,314.557A244.5,244.5 0 0 1 517.26,376.621L472.915,359.598A197,197 0 0 0 484.921,309.592Z
+            M497.72,414.412A243.5,243.5 0 0 1 451.933,469.956L420.819,435.4A197,197 0 0 0 457.862,390.463Z
+            M424.045,489.213A241.5,241.5 0 0 1 359.608,519.948L346.89,478.348A198,198 0 0 0 399.72,453.149Z
+            M340.458,531.092A247.5,247.5 0 0 1 271.735,535.897L275.118,487.515A199,199 0 0 0 330.374,483.651Z
+            M241.775,531.953A247.5,247.5 0 0 1 172.806,507.53L195.575,464.707A199,199 0 0 0 251.029,484.344Z
+            M145.287,486.805A244.5,244.5 0 0 1 59.245,205.376L103.881,221.622A197,197 0 0 0 173.206,448.376Z" />
+    <path
+        android:strokeColor="#00FFF9"
+        android:strokeWidth="27"
+        android:pathData="M125,289a164,164 0 1,1 328,0a164,164 0 1,1 -328,0Z" />
+    <path
+        android:fillColor="#00FFF9"
+        android:pathData="M204,214H378V230H299V443H283V230H204Z" />
+</vector>

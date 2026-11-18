@@ -29,8 +29,9 @@ public final class Service {
     /** qBittorrent's alternative web UI, served on qBittorrent's own port */
     private static final Service VUETORRENT = new Service("vuetorrent", R.string.vuetorrent, null, R.drawable.ic_vuetorrent, 8080);
     private static final Service FLARESOLVERR = new Service("flaresolverr", R.string.flaresolverr, null, R.drawable.ic_flaresolverr, 8191);
+    private static final Service TDARR = new Service("tdarr", R.string.tdarr, null, R.drawable.ic_tdarr, 8265);
     /** The apps Add tab offers, one tab each, in their default order */
-    public static final List<Service> MAIN = List.of(JELLYFIN, SEERR, SONARR, RADARR, LIDARR, SPORTARR, PROWLARR, QBITTORRENT, VUETORRENT, FLARESOLVERR);
+    public static final List<Service> MAIN = List.of(JELLYFIN, SEERR, SONARR, RADARR, LIDARR, SPORTARR, PROWLARR, QBITTORRENT, VUETORRENT, FLARESOLVERR, TDARR);
 
     /** Apps and custom tabs together. Settings hides Add tab once reached. */
     public static final int MAX_TABS = 48;
