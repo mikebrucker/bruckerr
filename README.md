@@ -1,36 +1,30 @@
 # Bruckerr
 
-An Android app for your home media server. It puts Jellyfin, Seerr, the *arrs, qBittorrent and friends in
-tabs, one WebView each. Tabs remember where you were, and back works inside each tab.
+Arr Android app for your home media server services in assigned WebView tabs. 
 
 | Tab | Default port |
 | --- | --- |
-| Jellyfin | 8096 |
 | Seerr | 5055 |
 | Sonarr | 8989 |
 | Radarr | 7878 |
 | Lidarr | 8686 |
-| Sportarr | 1867 |
 | Prowlarr | 9696 |
 | qBittorrent | 8080 |
 | VueTorrent | 8080 |
-| FlareSolverr | 8191 |
 | Tdarr | 8265 |
-
-Everything is configured in the app under **Settings** in the drawer.
+| FlareSolverr | 8191 |
+| Jellyfin | 8096 |
+| Sportarr | 1867 |
 
 ## Features
 
-- Multiple servers, each with its own host and HTTPS switch. Tabs pick a server.
-- Turn tabs on or off, change ports, reorder them, or add custom ones (up to 10) with your own icon or a
-  Material Symbol. Two tabs on the same server can't share a port.
-- Language (English, German), theme, accent color, menu side, and whether inactive tabs show names.
-- Pull to refresh. Unreachable pages say why, with a **Try again** button.
-- **Check connection**, **Reload all tabs**, **Clear cache** and **Clear cookies** under Troubleshooting.
-- The drawer shows what you're playing on Jellyfin, on any device.
-- Logins stick between launches. The app can save one login per tab, encrypted with the Android Keystore,
-  and fill it in later. Android autofill works too.
-- Links to other hosts open in the browser. Back twice to exit.
+- Multi server - https toggle, tabs per server
+- Tabs - show/hide, change ports, reorder them, or add custom ones (up to 10) own icon or a Material Symbol. No shared ports.
+- Language - (English, German)
+- Misc - theme, accent color, menu side, and whether inactive tabs show names.
+- Troubleshooting - **Check connection**, **Reload all tabs**, **Clear cache** and **Clear cookies**.
+- Drawer shows active Jellyfin media if logged in.
+- Remember tab logins.
 
 ## Requirements
 
@@ -108,28 +102,6 @@ adb shell am start -n com.mikebrucker.bruckerr/.MainActivity
 ```
 
 `adb` and `emulator` live in `<sdk>/platform-tools` and `<sdk>/emulator`.
-
-## Build
-
-```bash
-./gradlew assembleDebug
-```
-
-Output is `app/build/outputs/apk/debug/bruckerr-debug.apk`, debug-signed and fine for sideloading.
-
-```bash
-./gradlew assembleRelease
-```
-
-The release APK is unsigned. Make a keystore once and sign it. On Linux and macOS, drop the `.bat`
-(Windows only) from `apksigner.bat`:
-
-```bash
-keytool -genkeypair -v -keystore bruckerr.jks -alias bruckerr -keyalg RSA -keysize 2048 -validity 10000
-"$ANDROID_HOME/build-tools/36.0.0/apksigner.bat" sign --ks bruckerr.jks --out bruckerr-release.apk app/build/outputs/apk/release/bruckerr-release-unsigned.apk
-```
-
-Don't lose the keystore. Updates need the same key. `*.jks` is gitignored.
 
 ## VS Code
 
